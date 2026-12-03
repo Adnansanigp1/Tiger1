@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.Tiger" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#E8630A</item>
+    </style>
+</resources>

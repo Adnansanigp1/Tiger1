@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Bengal Browser</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;font-family:sans-serif;display:flex;flex-direction:column;align-items:center;padding:8vh 16px 30px;
+background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.55)),url(bg.jpg) center/cover no-repeat #1a1426}
+body.inc{background:linear-gradient(160deg,#2b2146,#1a1426)}
+h1{font-size:clamp(30px,10.5vw,48px);text-align:center;color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+#c{color:#fff;margin:4px 0 22px}
+form{width:100%;max-width:520px;display:flex;background:#fff;border-radius:28px;padding:5px 5px 5px 18px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+input{flex:1;min-width:0;border:0;outline:0;font-size:16px;background:none}
+button{border:0;background:#e8630a;color:#fff;border-radius:22px;padding:10px 18px;font-weight:700}
+.incb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:520px;margin-top:14px;padding:15px;border-radius:28px;background:rgba(0,0,0,.3);color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px;width:100%;max-width:440px}
+.sc{display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;text-decoration:none;font-size:12px}
+.sc i{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.93);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#241a10}
+.sc span{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#note{display:none;color:#fff;margin-top:26px;background:rgba(0,0,0,.28);padding:10px 16px;border-radius:14px;font-size:13px}
+body.inc #note{display:block}
+body.inc .incb,body.inc .g{display:none}
+</style></head><body>
+<h1>Bengal Browser</h1><div id="c"></div>
+<form id="f"><input id="q" placeholder="Google-এ সার্চ করুন বা URL লিখুন"><button>খুঁজুন</button></form>
+<a class="incb" href="tiger://incognito">🕶 ইনকগনিটো</a>
+<div class="g" id="g"></div>
+<div id="note">🕶 ইনকগনিটো ট্যাব — হিস্ট্রি সেভ হবে না</div>
+<script>
+var DEF=[{h:"google.com",u:"https://www.google.com"},{h:"youtube.com",u:"https://www.youtube.com"},{h:"facebook.com",u:"https://m.facebook.com"},{h:"wikipedia.org",u:"https://bn.wikipedia.org"},{h:"gmail.com",u:"https://mail.google.com"},{h:"prothomalo.com",u:"https://www.prothomalo.com"},{h:"github.com",u:"https://github.com"},{h:"daraz.com.bd",u:"https://www.daraz.com.bd"}];
+function render(L){var g=document.getElementById('g');g.innerHTML='';L.forEach(function(x){var a=document.createElement('a');a.className='sc';a.href=x.u;var i=document.createElement('i');i.textContent=(x.h||'T').charAt(0).toUpperCase();var s=document.createElement('span');s.textContent=x.h;a.appendChild(i);a.appendChild(s);g.appendChild(a)})}
+function setHome(list,inc){document.body.classList.toggle('inc',inc);if(!inc)render(list&&list.length?list:DEF)}
+render(DEF);
+document.getElementById('c').textContent=new Date().toLocaleString('bn-BD',{weekday:'long',hour:'numeric',minute:'2-digit'});
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var v=document.getElementById('q').value.trim();if(!v)return;
+location.href=/^https?:\/\//i.test(v)?v:(/^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(v)?'https://'+v:'https://www.google.com/search?q='+encodeURIComponent(v))};
+</script></body></html>
